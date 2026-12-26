@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+*.db*
+
+work/
+.env
+.env.*
+.skill-compass/
+*.pem
+*.key
+*.jsonl

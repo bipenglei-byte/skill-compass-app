@@ -1,0 +1,21 @@
+#产品思维
+reframe 需求重构|整理零散想法，明确需求和交付物。|整理产品需求 需求改写
+architect 架构设计|讨论系统模块、接口与边界。|模块设计
+#办公效率
+xlsx 电子表格|处理 Excel 数据与公式。|excel 电子表格
+docx Word 文档|编写与修改文档。|word 文档
+pdf PDF 文档|处理 PDF 文件。|pdf
+#内容运营
+xhs-title-writer 小红书标题优化|根据内容拟定笔记标题。|小红书标题
+xhs-prepublish-check 小红书发布前检查|核对笔记内容与表达。|发前帮我看
+#演示文稿
+pptx PPT 文件编辑|制作和修改演示文稿。|制作ppt 演示文稿
+#视觉设计
+brand-system-builder 品牌视觉系统|建立一套品牌视觉规范。
+imagegen 图像生成|通过文本描述创作图片。
+#学术研究
+academic-search 学术文献检索|按研究主题查找相关文献。
+#界面开发
+frontend-design 前端界面设计|设计和实现网页界面。
+#技能管理
+skill-compass 技能指南针|整理本机技能，按需检索。|检索技能 整理技能库
