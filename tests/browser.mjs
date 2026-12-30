@@ -113,6 +113,25 @@ try {
       path.join(home, '.cursor/skills/xhs-prepublish-check/SKILL.md'),
     ),
   )
+  for (const [target, folder, label] of [
+    ['deepseek', '.dsh', 'DeepSeek Harness'],
+    ['workbuddy', '.workbuddy', 'WorkBuddy'],
+  ]) {
+    await panel.locator('select').selectOption(target)
+    await panel.locator('.deploy-action').click()
+    await panel.getByText('已安装到 ' + label, { exact: false }).waitFor()
+    assert(
+      fs.existsSync(
+        path.join(home, folder, 'skills/xhs-prepublish-check/SKILL.md'),
+      ),
+    )
+    assert(await panel.locator('.deploy-action').isDisabled())
+  }
+  await panel.locator('select').selectOption('workbuddy-zip')
+  await panel.getByText(/选择 ZIP 文件/).waitFor()
+  const zip = page.waitForEvent('download')
+  await panel.locator('.deploy-action').click()
+  assert.equal((await zip).suggestedFilename(), 'xhs-prepublish-check.zip')
   await panel.locator('select').selectOption('zip')
   const download = page.waitForEvent('download')
   await panel.locator('.deploy-action').click()

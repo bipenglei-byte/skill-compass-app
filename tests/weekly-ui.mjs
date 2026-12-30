@@ -53,6 +53,14 @@ try {
     installed[0],
     await selected.locator('.wk-success').innerText(),
   )
+  for(const [target,folder] of [['deepseek','.dsh'],['workbuddy','.workbuddy']]){
+    await p.locator('.destination select').selectOption(target)
+    await selected.locator('.wk-install').click()
+    await selected.locator('.wk-success').waitFor({ timeout: 60000 })
+    assert(fs.existsSync(path.join(scratch,folder,'skills',installed[0],'SKILL.md')))
+    assert(await selected.locator('.wk-install').isDisabled())
+    console.log('weekly install',target,installed[0])
+  }
   await p.locator('.destination select').selectOption('shared/Windsurf')
   assert.equal(await selected.locator('.wk-install').isDisabled(), false)
   await p.locator('.destination select').selectOption('codex')

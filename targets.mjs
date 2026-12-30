@@ -6,13 +6,15 @@ const definitions = [
   ['codex', 'Codex', '.codex'],
   ['shared', '共享目录', '.agents'],
   ['claude-code', 'Claude Code', '.claude'],
+  ['deepseek', 'DeepSeek Harness', '.dsh', 'DSH_HOME'],
+  ['workbuddy', 'WorkBuddy', '.workbuddy'],
   ['cursor', 'Cursor', '.cursor'],
   ['github-copilot', 'GitHub Copilot', '.copilot'],
   ['gemini-cli', 'Gemini CLI', '.gemini'],
   ['antigravity', 'Google Antigravity', '.gemini/config'],
   ['opencode', 'OpenCode', '.config/opencode'],
   ['openclaw', 'OpenClaw', '.openclaw'],
-  ['hermes-agent', 'Hermes Agent', '.hermes'],
+  ['hermes-agent', 'Hermes Agent', '.hermes', 'HERMES_HOME'],
   ['cline', 'Cline', '.cline'],
   ['kiro', 'Kiro', '.kiro'],
   ['qwen-code', 'Qwen Code', '.qwen'],
@@ -22,11 +24,8 @@ const definitions = [
   ['continue', 'Continue', '.continue'],
   ['lingma', '通义灵码', '.lingma'],
 ]
-export const targets = definitions.map(([id, label, folder]) => {
-  const custom =
-    id === 'hermes-agent' &&
-    !process.env.COMPASS_HOME &&
-    process.env.HERMES_HOME
+export const targets = definitions.map(([id, label, folder, envKey]) => {
+  const custom = envKey && !process.env.COMPASS_HOME && process.env[envKey]
   const base =
     custom && path.isAbsolute(custom) ? custom : path.join(home, folder)
   return { id, label, dir: path.join(base, 'skills') }

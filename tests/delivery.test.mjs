@@ -49,6 +49,40 @@ test('指南针入口只写目标客户端，不打包个人路径和规则', as
     /设置/,
   )
 })
+test('DeepSeek 和 WorkBuddy 的指南针入口可被重新扫描，且不修改 Codex 规则', async () => {
+  for (const [id, folder] of [
+    ['deepseek', '.dsh'],
+    ['workbuddy', '.workbuddy'],
+  ]) {
+    await compass(id)
+    const file = path.join(temp, folder, 'skills/skill-compass/SKILL.md')
+    assert.match(fs.readFileSync(file, 'utf8'), /cli\.mjs/)
+    assert.equal(scan().items.find((x) => x.file === file).target, id)
+    await assert.rejects(compass(id), /同名/)
+  }
+  assert(!fs.existsSync(path.join(temp, '.codex/AGENTS.md')))
+})
+test('DSH_HOME 只在未设置测试主目录时生效', async () => {
+  const prev = process.env.DSH_HOME
+  try {
+    process.env.DSH_HOME = path.join(temp, 'custom-dsh')
+    const isolated = await import('../targets.mjs?isolated')
+    assert.equal(
+      isolated.targets.find((t) => t.id === 'deepseek').dir,
+      path.join(temp, '.dsh/skills'),
+    )
+    delete process.env.COMPASS_HOME
+    const custom = await import('../targets.mjs?custom')
+    assert.equal(
+      custom.targets.find((t) => t.id === 'deepseek').dir,
+      path.join(temp, 'custom-dsh/skills'),
+    )
+  } finally {
+    process.env.COMPASS_HOME = temp
+    if (prev === undefined) delete process.env.DSH_HOME
+    else process.env.DSH_HOME = prev
+  }
+})
 test.after(() => {
   db.close()
   fs.rmSync(temp, { recursive: true, force: true })

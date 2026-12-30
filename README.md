@@ -29,6 +29,8 @@
 | 常见目标 | 当前用户的技能目录 |
 | --- | --- |
 | [Codex](https://developers.openai.com/codex/skills/) | 保留原有 `~/.codex/skills`，也可选择共享目录 `~/.agents/skills` |
+| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.zh.md) | 默认 `~/.dsh/skills`，设置绝对路径 `DSH_HOME` 后改用该目录下的 `skills`。适用于本机 Harness，普通网页聊天无法访问本机目录。 |
+| [WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) | 直装到 [个人目录](https://developer.cloud.tencent.com/article/2736484) `~/.workbuddy/skills` 后，在「技能 → 已安装」确认启用。也可选「WorkBuddy · ZIP 导入」，下载后用「技能 → 添加技能 → 上传技能」导入。 |
 | [Claude Code](https://code.claude.com/docs/en/skills)、[Cursor](https://cursor.com/docs/context/skills)、[GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `~/.claude/skills`、`~/.cursor/skills`、`~/.copilot/skills` |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/)、[Antigravity](https://antigravity.google/docs/skills/)、[OpenCode](https://opencode.ai/docs/skills/) | `~/.gemini/skills`、`~/.gemini/config/skills`、`~/.config/opencode/skills` |
 | [OpenClaw](https://docs.openclaw.ai/tools/skills)、[Hermes](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/) | `~/.openclaw/skills`、`~/.hermes/skills`。Hermes 优先使用绝对路径环境变量 `HERMES_HOME` |

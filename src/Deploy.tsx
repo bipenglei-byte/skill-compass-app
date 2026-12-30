@@ -21,7 +21,19 @@ export function useDestination(
   )
   const shared = props.targets.find((t) => t.id === 'shared')!
   const choices = [
-    ...props.targets,
+    ...props.targets.flatMap((t) =>
+      t.id === 'workbuddy' && kind !== 'compass'
+        ? [
+            t,
+            {
+              id: 'workbuddy-zip',
+              label: 'WorkBuddy · ZIP 导入',
+              dir: '',
+              names: [],
+            },
+          ]
+        : [t],
+    ),
     ...props.sharedAgents.map((label) => ({
       ...shared,
       id: 'shared/' + label,
@@ -32,7 +44,8 @@ export function useDestination(
     choices.push({ id: 'zip', label: '下载 ZIP', dir: '', names: [] })
   const current = choices.find((t) => t.id === chosen) || choices[0]
   const common = current.id.startsWith('shared')
-  const target = common ? 'shared' : current.id
+  const workbuddyZip = current.id === 'workbuddy-zip'
+  const target = common ? 'shared' : workbuddyZip ? 'zip' : current.id
   const zip = target === 'zip'
   const label = common ? '共享目录' : current.label
   function picker(disabled: boolean, reset: () => void) {
@@ -59,15 +72,21 @@ export function useDestination(
           </select>
         </label>
         <div className="destination-path">
-          {zip ? (
+          {workbuddyZip ? (
+            '下载后在 WorkBuddy 中打开「技能 → 添加技能 → 上传技能」，选择 ZIP 文件。请先检查内容和权限。'
+          ) : zip ? (
             '在另一台设备解压到技能目录，或导入支持技能 ZIP 的客户端。分享前请检查文件和使用许可。'
           ) : (
             <>
               <code>{current.dir}</code>
               <small>
-                {common
-                  ? '共用此目录的 Agent 都可能读取该技能。'
-                  : '仅写入本机目录，无需预装客户端。'}{' '}
+                {target === 'deepseek'
+                  ? '适用于本机 DeepSeek Harness。普通网页聊天无法读取这里的技能。'
+                  : target === 'workbuddy'
+                    ? '写入 WorkBuddy 个人技能目录。请在「技能 → 已安装」中确认启用。'
+                    : common
+                      ? '共用此目录的 Agent 都可能读取该技能。'
+                      : '仅写入本机目录，无需预装客户端。'}{' '}
                 识别与运行取决于客户端版本、权限和依赖。
               </small>
             </>
@@ -89,9 +108,18 @@ export function useDestination(
       a.download = name + '.zip'
       a.click()
       setTimeout(() => URL.revokeObjectURL(a.href), 30000)
-      return '已生成 ' + name + '.zip。'
+      return (
+        '已生成 ' +
+        name +
+        '.zip。' +
+        (workbuddyZip ? '请在 WorkBuddy 的「添加技能 → 上传技能」中导入。' : '')
+      )
     }
     await props.reload()
+    if (target === 'workbuddy')
+      return '已安装到 WorkBuddy 个人技能目录，请在「技能 → 已安装」中确认启用。'
+    if (target === 'deepseek')
+      return '已安装到 DeepSeek Harness 个人技能目录，请在新会话中确认可用。'
     return '已安装到 ' + label + '，请在目标 Agent 中刷新技能或新开对话。'
   }
   return {
